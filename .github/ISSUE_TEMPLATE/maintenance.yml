@@ -1,0 +1,26 @@
+# The form for every change to a merchant that is already live. The process is in docs/MAINTENANCE.md.
+name: Maintenance request
+description: A feed problem, a partner's format change, a new merchant or a model extension
+labels: [maintenance]
+body:
+  - type: input
+    id: merchant
+    attributes: {label: Merchant, placeholder: freshmart}
+    validations: {required: true}
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: [Feed does not load, Records in quarantine, Format change, New merchant, Model extension]
+    validations: {required: true}
+  - type: dropdown
+    id: priority
+    attributes: {label: Priority, options: [High, Normal, Low]}
+    validations: {required: true}
+  - type: textarea
+    id: details
+    attributes: {label: What is needed, description: Paste the error or the lines from the quarantine report.}
+    validations: {required: true}
+  - type: textarea
+    id: done
+    attributes: {label: Done when}
