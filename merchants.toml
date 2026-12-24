@@ -1,19 +1,20 @@
 # The merchants to ingest. every_minutes is how often a new feed should arrive.
 # Optional: currency (default INR) and max_bad_share, the share of bad records that fails the feed (default 0.5).
 
+# Nilgrove Retail Group, one synthetic company with three businesses that each export a different format.
 [merchants.freshmart]
 connector = "freshmart"
-source = "feeds/freshmart.csv"
+source = "feeds/nilgrove/freshmart.csv"
 every_minutes = 1440
 
 [merchants.urbanbites]
 connector = "urbanbites"
-source = "feeds/urbanbites.json"
+source = "feeds/nilgrove/urbanbites.json"
 every_minutes = 240
 
 [merchants.stockwell]
 connector = "stockwell"
-source = "feeds/stockwell.xml"
+source = "feeds/nilgrove/stockwell.xml"
 every_minutes = 1440
 
 # For live data, use this source instead:

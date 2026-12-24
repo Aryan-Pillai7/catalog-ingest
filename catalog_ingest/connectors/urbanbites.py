@@ -1,4 +1,4 @@
-# Urban Bites, a restaurant group: a JSON menu with portions as variants and prices in paise.
+# Urban Bites, the restaurants of Nilgrove Retail Group: a JSON menu with portions as variants and prices in paise.
 
 import json
 from decimal import Decimal, InvalidOperation

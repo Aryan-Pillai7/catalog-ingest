@@ -67,7 +67,7 @@ def test_four_formats_become_one_catalog(db, query):
 
 def test_only_changed_items_are_written(db, query, tmp_path):
     feed = tmp_path / "feed.csv"
-    text = (FEEDS / "freshmart.csv").read_text("utf-8")
+    text = (FEEDS / "nilgrove" / "freshmart.csv").read_text("utf-8")
     feed.write_text(text, "utf-8")
     shop = merchant("freshmart", feed)
     pipeline.run(db, shop)
@@ -125,7 +125,7 @@ def test_a_broken_feed_leaves_the_catalog_alone(db, query, tmp_path):
 
 def test_late_merchants_raise_one_alert_within_15_minutes(db, query, tmp_path):
     feed = tmp_path / "feed.csv"
-    shutil.copy(FEEDS / "freshmart.csv", feed)
+    shutil.copy(FEEDS / "nilgrove" / "freshmart.csv", feed)
     shops = [merchant("freshmart", feed)]
     results, alerts = watcher.tick(db, shops)
     assert results[0].status == "ok" and not alerts
@@ -149,7 +149,7 @@ def test_late_merchants_raise_one_alert_within_15_minutes(db, query, tmp_path):
     feed.write_text("wrong,columns\n1,2\n")  # A broken delivery is read once and does not count as an update.
     assert tick(24, sent.append)[0][0].status == "failed"
     assert tick(29, sent.append) == ([], [])
-    shutil.copy(FEEDS / "freshmart.csv", feed)
+    shutil.copy(FEEDS / "nilgrove" / "freshmart.csv", feed)
     stamp = feed.stat().st_mtime + 1
     os.utime(feed, (stamp, stamp))
     results, _ = watcher.tick(db, shops, send=sent.append)
