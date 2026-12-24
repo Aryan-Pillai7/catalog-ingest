@@ -27,10 +27,13 @@ jobs:
       PGPASSWORD: ci
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # The secret check reads the whole history.
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
       - run: ruff check . && ruff format --check .
+      - run: python scripts/check_secrets.py
       - run: python -m pytest
       - run: python scripts/benchmark.py
