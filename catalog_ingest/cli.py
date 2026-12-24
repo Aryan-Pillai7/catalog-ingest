@@ -1,4 +1,4 @@
-# Command line: run feeds, see how each merchant is doing and read the quarantine report.
+# Command line: run feeds, watch for new and late ones, and read the quarantine and model gap reports.
 
 import argparse
 import csv
@@ -9,7 +9,7 @@ import sys
 
 import psycopg2
 
-from . import config, pipeline, store
+from . import config, freshness, pipeline, store, watcher
 
 
 def main(argv=None):
@@ -22,6 +22,12 @@ def main(argv=None):
     command.add_argument("--source", help="read this file or address instead, for one merchant")
     command.set_defaults(action=run)
 
+    command = commands.add_parser("watch", help="ingest new feeds and alert about late ones, every 5 minutes")
+    command.set_defaults(action=watch)
+
+    command = commands.add_parser("check", help="alert about late merchants once, for use with a scheduler")
+    command.set_defaults(action=check)
+
     command = commands.add_parser("status", help="show the last run and last update of each merchant")
     command.set_defaults(action=status)
 
@@ -29,6 +35,9 @@ def main(argv=None):
     command.add_argument("merchants", nargs="*")
     command.add_argument("--csv", metavar="FILE", help="write the report to a file to send to the partner")
     command.set_defaults(action=quarantine)
+
+    command = commands.add_parser("gaps", help="show partner fields that do not fit the catalog model")
+    command.set_defaults(action=gaps)
 
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -72,6 +81,20 @@ def run(args, merchants):
     return int(failed)
 
 
+def watch(args, merchants):
+    connect().close()  # Asks for the password and fails early.
+    try:
+        watcher.watch(store.connect, list(merchants.values()))
+    except KeyboardInterrupt:
+        return 0
+
+
+def check(args, merchants):
+    alerts = freshness.check(connect(), merchants.values())
+    print("\n".join(alert["text"] for alert in alerts) or "No new alerts")
+    return 0
+
+
 def status(args, merchants):
     with connect() as connection, connection.cursor() as cursor:
         cursor.execute(
@@ -108,4 +131,15 @@ def quarantine(args, merchants):
     for merchant_id, position, code, field, message in rows:
         print(f"{merchant_id:<15}{position:<23}{code:<18}{field}: {message}")
     print(f"{len(rows)} problems")
+    return 0
+
+
+def gaps(args, merchants):
+    with connect() as connection, connection.cursor() as cursor:
+        cursor.execute(
+            "SELECT kind, merchant_id, field, records, example::text FROM model_gaps ORDER BY 1, 4 DESC, 2, 3"
+        )
+        print(f"{'kind':<12}{'merchant':<15}{'field':<20}{'records':>8}  example")
+        for kind, merchant_id, field, records, example in cursor:
+            print(f"{kind:<12}{merchant_id:<15}{field:<20}{records:>8}  {example[:60]}")
     return 0
