@@ -1,0 +1,42 @@
+{
+  "restaurant": "Urban Bites, Indiranagar",
+  "menu": [
+    {
+      "id": "UB-01", "name": "Paneer Tikka", "section": "Starters", "spice_level": 2,
+      "portions": [
+        {"id": "UB-01-H", "label": "Half", "price_paise": 18900, "available": true},
+        {"id": "UB-01-F", "label": "Full", "price_paise": 32900, "available": true, "servings_left": 14}
+      ],
+      "modifiers": [
+        {"name": "Dip", "required": true, "choose": 1, "options": [{"name": "Mint", "price_paise": 0}, {"name": "Garlic", "price_paise": 2000}]}
+      ]
+    },
+    {
+      "id": "UB-02", "name": "Masala Dosa", "section": "Mains", "spice_level": 1,
+      "portions": [{"id": "UB-02-R", "label": "Regular", "price_paise": 12000, "available": true}],
+      "modifiers": [
+        {"name": "Extras", "required": false, "choose": 3, "options": [{"name": "Butter", "price_paise": 1500}, {"name": "Cheese", "price_paise": 3000}]}
+      ]
+    },
+    {
+      "id": "UB-03", "name": "Lunch Combo", "section": "Combos",
+      "portions": [{"id": "UB-03-R", "label": "Regular", "price_paise": 24900, "available": true}],
+      "combo_items": ["UB-02-R", "UB-05-S"]
+    },
+    {
+      "id": "UB-04", "name": "Veg Biryani", "section": "Mains", "spice_level": 3,
+      "portions": [
+        {"id": "UB-04-H", "label": "Half", "price_paise": 17900, "available": false, "servings_left": 0},
+        {"id": "UB-04-F", "label": "Full", "available": true}
+      ]
+    },
+    {
+      "id": "UB-05", "name": "Filter Coffee", "section": "Drinks",
+      "portions": [
+        {"id": "UB-05-S", "label": "Small", "size": "120 ml", "price_paise": 4000, "available": true},
+        {"id": "UB-05-L", "label": "Large", "size": "200 ml", "price_paise": 6000, "available": true}
+      ]
+    },
+    {"id": "UB-06", "name": "Chef's Special", "section": "Mains", "portions": []}
+  ]
+}
