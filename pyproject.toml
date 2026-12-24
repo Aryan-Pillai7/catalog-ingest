@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "catalog-ingest"
+version = "0.1.0"
+description = "Ingests product catalogs from many merchants, in any format, into one clean PostgreSQL catalog"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.10", "psycopg2-binary>=2.9.10"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[project.scripts]
+catalog-ingest = "catalog_ingest.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["catalog_ingest"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"scripts/*" = ["S"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
