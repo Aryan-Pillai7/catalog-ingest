@@ -94,9 +94,9 @@ def test_only_changed_items_are_written(db, query, tmp_path):
 def test_a_broken_feed_leaves_the_catalog_alone(db, query, tmp_path):
     feed = tmp_path / "feed.xml"
     product = (
-        '<product id="{0}"><title>P\0{0}</title><offer sku="{0}"><net unit="g">5</net>'
+        '<product id="{0}"><title>P{0}</title><offer sku="{0}"><net unit="g">5</net>'
         "<price>{1}</price><stock>1</stock></offer></product>"
-    ).replace("\0", "")
+    )
     full = "<catalog>" + "".join(product.format(n, 10) for n in range(2500)) + "</catalog>"
     feed.write_text(full)
     shop = merchant("stockwell", feed)
