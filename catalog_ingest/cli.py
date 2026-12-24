@@ -134,6 +134,7 @@ def quarantine(args, merchants):
         )
         rows = cursor.fetchall()
     if args.csv:
+        Path(args.csv).parent.mkdir(parents=True, exist_ok=True)
         with open(args.csv, "w", encoding="utf-8-sig", newline="") as file:
             csv.writer(file).writerows([("merchant", "position", "problem", "field", "details"), *rows])
         print(f"{len(rows)} problems written to {args.csv}")
