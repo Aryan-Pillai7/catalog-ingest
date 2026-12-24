@@ -1,0 +1,13 @@
+product_id,sku,name,brand,category,variant,size,barcode,price,in_stock,pack_count,free_with
+FM-1001,FM-1001-500,Toor Dal,Farm Gold,Pulses,Pouch,500 g,8901000010017,89.00,yes,,
+FM-1001,FM-1001-1K,Toor Dal,Farm Gold,Pulses,Pouch,1 kg,8901000010024,169.00,yes,,
+FM-1002,FM-1002-5K,Basmati Rice,Hill Harvest,Rice,Bag,5 kg,8901000010031,"₹1,249.00",yes,,
+FM-1003,FM-1003-1L,Sunflower Oil,Suncrest,Cooking oil,Bottle,1 l,8901000010048,148.50,no,,
+FM-1003,FM-1003-5L,Sunflower Oil,Suncrest,Cooking oil,Can,5 l,8901000010055,712.00,yes,,FM-1010
+FM-1004,FM-1004-6,Mango Drink,Aamra,Drinks,Pack of 6,6 x 200 ml,8901000010062,110.00,yes,6,
+FM-1005,FM-1005-1,Tender Coconut,,Fruit,,1 piece,,55.00,yes,,
+FM-1006,FM-1006-250,Filter Coffee,Malnad Roast,Coffee,Pouch,250 g,8901000010079,,yes,,
+FM-1007,FM-1007-1,Curry Leaves,,Vegetables,,1 bunch,,10.00,yes,,
+FM-1008,FM-1001-1K,Moong Dal,Farm Gold,Pulses,Pouch,1 kg,8901000010086,155.00,yes,,
+FM-1009,FM-1009-400,Whole Wheat Bread,Daily Oven,Bakery,Sliced,400 g,8901000010093,50.00,yes,,
+FM-1010,FM-1010-100,Rasam Powder,Malnad Roast,Spices,Box,100 g,8901000010109,62.00,yes,,
