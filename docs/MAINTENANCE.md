@@ -18,3 +18,22 @@ Every change to a live merchant is a GitHub issue, so there is a record of who a
 
 - Known format: add it to `merchants.toml`.
 - New format: add one file to `catalog_ingest/connectors/` with one `Connector` class, then add it to `merchants.toml`.
+
+A whole connector can be this short:
+
+```python
+class CornerShop(Connector):
+    name = "cornershop"
+    mapped = frozenset({"id", "name", "price"})
+
+    def records(self):
+        with open(self.source) as file:
+            for number, line in enumerate(file, 1):
+                yield f"line {number}", json.loads(line)
+
+    def to_item(self, raw):
+        variant = {"sku": raw.get("id"), "price": self.price(raw.get("price"))}
+        return {"item_id": raw.get("id"), "name": raw.get("name"), "variants": [variant]}
+```
+
+Fields that are not in `mapped` show up in the `gaps` report.
