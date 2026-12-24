@@ -12,7 +12,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from catalog_ingest import cli, config, pipeline, watcher
+from catalog_ingest import cli, config, download, pipeline, watcher
 from catalog_ingest.connectors import CONNECTORS, Connector, openfoodfacts
 
 FEEDS = Path(__file__).parent.parent / "feeds"
@@ -176,6 +176,7 @@ def test_live_api_pages_and_retries(db, monkeypatch):
             pass
 
     monkeypatch.setattr(openfoodfacts, "PAUSE", 0)
+    monkeypatch.setattr(download, "PAUSE", 0)
     monkeypatch.setenv("no_proxy", "127.0.0.1")
     server = HTTPServer(("127.0.0.1", 0), Api)
     threading.Thread(target=server.serve_forever, daemon=True).start()

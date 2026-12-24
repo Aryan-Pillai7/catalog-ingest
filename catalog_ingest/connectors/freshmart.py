@@ -1,6 +1,7 @@
 # FreshMart, the grocery chain of Nilgrove Retail Group: CSV with one row per variant. Rows with the same product_id form one item.
 
 import csv
+import io
 
 from ..units import packs
 from .base import Connector, FeedError, RecordError, availability
@@ -20,7 +21,7 @@ class FreshMart(Connector):
     def records(self):
         products = {}
         try:
-            with open(self.source, encoding="utf-8-sig", newline="") as file:
+            with self.open_feed() as feed, io.TextIOWrapper(feed, "utf-8-sig", newline="") as file:
                 reader = csv.DictReader(file)
                 if missing := REQUIRED - set(reader.fieldnames or ()):
                     raise FeedError(f"missing columns: {', '.join(sorted(missing))}")

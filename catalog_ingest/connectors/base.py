@@ -5,12 +5,11 @@ from abc import ABC, abstractmethod
 from datetime import UTC, datetime
 from pathlib import Path
 
+from .. import secrets
+from ..download import FeedError, fetch
+
 IN_STOCK = {"yes", "y", "true", "1", "in stock", "in_stock", "available"}
 OUT_OF_STOCK = {"no", "n", "false", "0", "out of stock", "out_of_stock", "unavailable"}
-
-
-class FeedError(Exception):
-    """The feed as a whole cannot be used."""
 
 
 class RecordError(Exception):
@@ -23,9 +22,10 @@ class Connector(ABC):
     mapped: frozenset[str] = frozenset()
     gap_kinds: dict[str, str] = {}  # noqa: RUF012
 
-    def __init__(self, source, currency="INR"):
+    def __init__(self, source, currency="INR", api_key_env=None):
         self.source = str(source)
         self.currency = currency
+        self.api_key_env = api_key_env
 
     @abstractmethod
     def records(self):
@@ -38,6 +38,19 @@ class Connector(ABC):
     @property
     def is_remote(self):
         return self.source.startswith(("http://", "https://"))
+
+    def open_feed(self, url=None):
+        """Opens the feed for reading bytes, whether it is a local file or an address."""
+        if not self.is_remote:
+            return open(self.source, "rb")
+        return fetch(url or self.source, self._api_key())
+
+    def _api_key(self):
+        if not self.api_key_env:
+            return None
+        if key := secrets.get(self.api_key_env):
+            return key
+        raise FeedError(f"no API key: set {self.api_key_env} in .env")
 
     def delivered_at(self):
         """When the merchant delivered this feed, or None if there is no file."""

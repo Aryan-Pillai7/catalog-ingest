@@ -8,13 +8,15 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from .connectors.base import FeedError
-
 USER_AGENT = "catalog-ingest/0.1 (https://github.com/Aryan-Pillai7/catalog-ingest)"
 LOCAL = {"localhost", "127.0.0.1", "::1"}
 RETRIES = 3
 PAUSE = 7
 MAX_BYTES = 500 * 1024 * 1024
+
+
+class FeedError(Exception):
+    """The feed as a whole cannot be used."""
 
 
 class SameSite(HTTPRedirectHandler):

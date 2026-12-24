@@ -1,4 +1,5 @@
 # The merchants to ingest. every_minutes is how often a new feed should arrive.
+# source is a file or an https address. If the address needs a key, api_key_env names the variable in .env that has it.
 # Optional: currency (default INR) and max_bad_share, the share of bad records that fails the feed (default 0.5).
 
 # Nilgrove Retail Group, one synthetic company with three businesses that each export a different format.

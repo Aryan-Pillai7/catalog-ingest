@@ -16,7 +16,7 @@ class UrbanBites(Connector):
 
     def records(self):
         try:
-            with open(self.source, encoding="utf-8-sig") as file:
+            with self.open_feed() as file:
                 feed = json.load(file, parse_float=Decimal)
         except (json.JSONDecodeError, UnicodeDecodeError) as error:
             raise FeedError(f"not a readable JSON file: {error}") from error

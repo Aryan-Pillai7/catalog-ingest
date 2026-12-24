@@ -17,14 +17,15 @@ class Stockwell(Connector):
 
     def records(self):
         try:
-            events = ET.iterparse(self.source, events=("start", "end"))  # noqa: S314
-            _, root = next(events)
-            number = 0
-            for event, element in events:
-                if event == "end" and element.tag == "product":
-                    number += 1
-                    yield f"product {number}", to_dict(element)
-                    root.clear()
+            with self.open_feed() as file:
+                events = ET.iterparse(file, events=("start", "end"))  # noqa: S314
+                _, root = next(events)
+                number = 0
+                for event, element in events:
+                    if event == "end" and element.tag == "product":
+                        number += 1
+                        yield f"product {number}", to_dict(element)
+                        root.clear()
         except ET.ParseError as error:
             raise FeedError(f"not a readable XML file: {error}") from error
 
