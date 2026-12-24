@@ -15,7 +15,7 @@ class FreshMart(Connector):
         for column in ("product_id", "sku", "name", "brand", "category", "variant", "size", "barcode", "price",
                        "in_stock")
     )  # fmt: skip
-    gap_kinds = {"rows[].pack_count": "multi-pack", "rows[].free_with": "bundle"}  # noqa: RUF012
+    gap_kinds = {"rows[].free_with": "bundle"}  # noqa: RUF012
 
     def records(self):
         products = {}

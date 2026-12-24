@@ -11,7 +11,7 @@ UNITS = {
     "piece": ("piece", 1), "pieces": ("piece", 1), "pc": ("piece", 1), "pcs": ("piece", 1), "each": ("piece", 1),
 }  # fmt: skip
 
-SIZE = re.compile(r"(?:(\d+)\s*[x×*]\s*)?(\d+(?:\.\d+)?)\s*([a-z]*)\.?", re.IGNORECASE)
+SIZE = re.compile(r"(?:(\d+)\s*[x*]\s*)?(\d+(?:\.\d+)?)\s*([a-z]*)\.?", re.IGNORECASE)
 
 
 def parse(text):

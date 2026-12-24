@@ -45,8 +45,9 @@ class Checker:
 
 
 def _describe(error):
-    empty = error["type"] in ("missing", "string_too_short", "too_short") or error["input"] is None
-    code = error["type"] if error["type"] == "invalid_unit" else "missing_value" if empty else "invalid_value"
+    empty = error["type"] in ("missing", "string_too_short") or error["input"] is None
+    known = error["type"] in ("invalid_unit", "missing_value")
+    code = error["type"] if known else "missing_value" if empty else "invalid_value"
     message = error["msg"]
     if code == "invalid_value":
         message += f" (got {str(error['input'])[:80]!r})"

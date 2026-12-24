@@ -79,7 +79,8 @@ class OpenFoodFacts(Connector):
     def _get(self, number):
         url = urlsplit(self.source)
         query = dict(parse_qsl(url.query)) | {"fields": FIELDS, "page_size": PAGE_SIZE, "page": number}
-        request = Request(urlunsplit(url._replace(query=urlencode(query))), headers={"User-Agent": USER_AGENT})  # noqa: S310
+        address = urlunsplit(url._replace(query=urlencode(query)))
+        request = Request(address, headers={"User-Agent": USER_AGENT})  # noqa: S310
         for attempt in range(1, RETRIES + 1):
             try:
                 with urlopen(request, timeout=30) as response:  # noqa: S310

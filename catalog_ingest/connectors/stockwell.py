@@ -1,6 +1,7 @@
 # Stockwell, a wholesaler: XML with one or more offers per product, stock counts and case sizes.
+# Python's own parser neither loads external entities nor expands entity bombs.
 
-import xml.etree.ElementTree as ET  # noqa: S405, Python's parser neither loads external entities nor expands bombs
+import xml.etree.ElementTree as ET
 
 from .base import Connector, FeedError
 
@@ -12,7 +13,7 @@ class Stockwell(Connector):
         | {f"offer[].{field}" for field in ("@sku", "@gtin", "net.#text", "net.@unit", "price.#text",
                                             "price.@currency", "stock")}
     )  # fmt: skip
-    gap_kinds = {"offer[].case.@units": "multi-pack", "offer[].case.@price": "multi-pack"}  # noqa: RUF012
+    gap_kinds = {"offer[].case": "multi-pack"}  # noqa: RUF012
 
     def records(self):
         try:

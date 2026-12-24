@@ -6,7 +6,7 @@ import re
 from decimal import Decimal
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
+from pydantic import AfterValidator, BaseModel, BeforeValidator, ConfigDict, Field, model_validator
 from pydantic_core import PydanticCustomError
 
 from . import units
@@ -22,6 +22,12 @@ def _money(value):
         if GROUPED.fullmatch(value):
             value = value.replace(",", "")
     return value
+
+
+def _not_empty(values):
+    if not values:
+        raise PydanticCustomError("missing_value", "no variants")
+    return values
 
 
 def _blank_to_none(value):
@@ -60,9 +66,9 @@ class Size(Model):
 class Variant(Model):
     sku: Text
     title: OptionalText = None
-    gtin: Annotated[
-        Annotated[str, Field(pattern=r"^(\d{8}|\d{12,14})$")] | None, BeforeValidator(_blank_to_none)
-    ] = None
+    gtin: Annotated[Annotated[str, Field(pattern=r"^(\d{8}|\d{12,14})$")] | None, BeforeValidator(_blank_to_none)] = (
+        None
+    )
     size: Annotated[Size | None, BeforeValidator(_blank_to_none)] = None
     price: Price | None = None
     availability: Literal["in_stock", "out_of_stock", "unknown"] = "unknown"
@@ -74,7 +80,7 @@ class Item(Model):
     name: Text
     brand: OptionalText = None
     category: OptionalText = None
-    variants: Annotated[tuple[Variant, ...], Field(min_length=1)]
+    variants: Annotated[tuple[Variant, ...], AfterValidator(_not_empty)]
 
     def content_hash(self):
         parts = [MODEL_VERSION, self.item_id, self.name, self.brand, self.category]
