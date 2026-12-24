@@ -6,10 +6,11 @@ import getpass
 import logging
 import os
 import sys
+from pathlib import Path
 
 import psycopg2
 
-from . import config, freshness, pipeline, store, watcher
+from . import config, freshness, pipeline, secrets, store, watcher
 
 
 def main(argv=None):
@@ -40,7 +41,10 @@ def main(argv=None):
     command.set_defaults(action=gaps)
 
     args = parser.parse_args(argv)
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    secrets.load_env(Path(args.config).parent / ".env")
+    handler = logging.StreamHandler()
+    handler.setFormatter(secrets.RedactingFormatter("%(asctime)s %(levelname)s %(message)s"))
+    logging.basicConfig(level=logging.INFO, handlers=[handler])
     # Windows terminals cannot show every character of a product name.
     sys.stdout.reconfigure(errors="replace")
     try:
@@ -54,7 +58,7 @@ def main(argv=None):
     try:
         return args.action(args, merchants)
     except psycopg2.OperationalError as error:
-        print(f"PostgreSQL is not reachable: {str(error).strip()}", file=sys.stderr)
+        print(secrets.redact(f"PostgreSQL is not reachable: {str(error).strip()}"), file=sys.stderr)
         return 2
 
 

@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 
 import psycopg2
 
-from . import store
+from . import secrets, store
 from .connectors import FeedError
 from .quality import Checker
 
@@ -80,6 +80,7 @@ def _run(connection, merchant, connector, delivered_at, run_id, result):
         else:
             result.error = f"{type(error).__name__}: {error}"
             log.exception("Unexpected error in %s", merchant.id)
+        result.error = secrets.redact(result.error)
         # The transaction was rolled back, so nothing was written.
         for name in ("added", "updated", "unchanged"):
             result.counts[name] = 0
