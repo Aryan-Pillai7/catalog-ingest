@@ -1,0 +1,24 @@
+# The merchants to ingest. every_minutes is how often a new feed should arrive.
+# Optional: currency (default INR) and max_bad_share, the share of bad records that fails the feed (default 0.6).
+
+[merchants.freshmart]
+connector = "freshmart"
+source = "feeds/freshmart.csv"
+every_minutes = 1440
+
+[merchants.urbanbites]
+connector = "urbanbites"
+source = "feeds/urbanbites.json"
+every_minutes = 240
+
+[merchants.stockwell]
+connector = "stockwell"
+source = "feeds/stockwell.xml"
+every_minutes = 1440
+
+# For live data, use this source instead:
+# https://world.openfoodfacts.org/api/v2/search?categories_tags_en=breakfast-cereals&countries_tags_en=india
+[merchants.openfoodfacts]
+connector = "openfoodfacts"
+source = "feeds/openfoodfacts.json"
+every_minutes = 10080
