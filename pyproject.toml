@@ -19,6 +19,9 @@ catalog-ingest = "catalog_ingest.cli:main"
 [tool.hatch.build.targets.wheel]
 packages = ["catalog_ingest"]
 
+[tool.hatch.build.targets.sdist]
+include = ["catalog_ingest", "README.md"]
+
 [tool.ruff]
 line-length = 120
 
