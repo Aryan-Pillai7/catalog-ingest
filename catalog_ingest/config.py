@@ -12,7 +12,6 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .connectors import CONNECTORS
 
-
 SECRET = re.compile(r"key|token|secret|passw|signature", re.IGNORECASE)
 
 

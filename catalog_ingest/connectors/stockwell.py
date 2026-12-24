@@ -1,4 +1,4 @@
-# Stockwell, the wholesaler of Nilgrove Retail Group: XML with one or more offers per product, stock counts and case sizes.
+# Stockwell, the wholesaler of Nilgrove Retail Group: XML with offers, stock counts and case sizes.
 # Python's own parser neither loads external entities nor expands entity bombs.
 
 import xml.etree.ElementTree as ET

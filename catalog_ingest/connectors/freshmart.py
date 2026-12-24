@@ -1,4 +1,5 @@
-# FreshMart, the grocery chain of Nilgrove Retail Group: CSV with one row per variant. Rows with the same product_id form one item.
+# FreshMart, the grocery chain of Nilgrove Retail Group: CSV with one row per variant.
+# Rows with the same product_id form one item.
 
 import csv
 import io
