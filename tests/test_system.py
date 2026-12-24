@@ -2,6 +2,7 @@
 
 import json
 import os
+import secrets
 import shutil
 import threading
 from datetime import timedelta
@@ -188,6 +189,85 @@ def test_live_api_pages_and_retries(db, monkeypatch):
         server.server_close()
     assert [request[:2] for request in requests] == [("1", "oats"), ("2", "oats"), ("2", "oats")]
     assert "catalog-ingest" in requests[0][2]
+
+
+def test_api_keys_stay_private(db, query, monkeypatch, tmp_path, capsys):
+    key = secrets.token_hex(16)
+    received = []
+
+    class Partner(BaseHTTPRequestHandler):
+        def do_GET(self):
+            received.append((self.server.server_port, self.headers["Authorization"]))
+            allowed = self.headers["Authorization"] == f"Bearer {key}"
+            moved = self.path == "/moved"
+            self.send_response(302 if moved else 200 if allowed else 401)
+            if moved:
+                self.send_header("Location", f"http://127.0.0.1:{other.server_port}/freshmart.csv")
+            self.end_headers()
+            if allowed and not moved:
+                self.wfile.write((FEEDS / "nilgrove" / self.path[1:]).read_bytes())
+
+        def log_message(self, *args):
+            pass
+
+    monkeypatch.setenv("no_proxy", "127.0.0.1")
+    monkeypatch.delenv("NILGROVE_API_KEY", raising=False)
+    partner, other = HTTPServer(("127.0.0.1", 0), Partner), HTTPServer(("127.0.0.1", 0), Partner)
+    for server in (partner, other):
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+    address = f"http://127.0.0.1:{partner.server_port}"
+
+    def settings(source, extra='api_key_env = "NILGROVE_API_KEY"', connector="freshmart"):
+        path = tmp_path / "merchants.toml"
+        lines = ["[merchants.shop]", f'connector = "{connector}"', f'source = "{source}"', "every_minutes = 60", extra]
+        path.write_text("\n".join(lines))
+        return ["--config", str(path)]
+
+    try:
+        # Without the key nothing is sent. With it in .env, all three formats load over HTTP.
+        assert cli.main([*settings(f"{address}/freshmart.csv"), "run"]) == 1
+        assert not received
+        (tmp_path / ".env").write_text(f"NILGROVE_API_KEY={key}\n")
+        for connector, file in (("freshmart", "csv"), ("urbanbites", "json"), ("stockwell", "xml")):
+            assert cli.main([*settings(f"{address}/{connector}.{file}", connector=connector), "run"]) == 0
+
+        # The key does not follow a redirect, does not go to another address and is not sent without encryption.
+        assert cli.main([*settings(f"{address}/moved"), "run"]) == 1
+        cli.main(
+            [
+                *settings(f"{address}/freshmart.csv"),
+                "run",
+                "shop",
+                "--source",
+                f"http://127.0.0.1:{other.server_port}/x",
+            ]
+        )
+        assert [sent for port, sent in received if port == other.server_port] == [None]
+        assert cli.main([*settings("http://shop.example/feed.csv"), "run"]) == 1
+
+        # Keys written into the settings are refused without repeating them.
+        for source, extra in (("feed.csv", f'api_key = "{key}"'), (f"https://shop.example/?api_key={key}", "")):
+            with pytest.raises(SystemExit):
+                cli.main([*settings(source, extra), "run"])
+
+        # An error that contains the key is hidden before it is shown or stored.
+        def leak(self):
+            raise RuntimeError(f"cannot connect with {key}")
+
+        monkeypatch.setattr(CONNECTORS["freshmart"], "records", leak)
+        assert cli.main([*settings("feed.csv"), "run"]) == 1
+    finally:
+        os.environ.pop("NILGROVE_API_KEY", None)
+        for server in (partner, other):
+            server.shutdown()
+            server.server_close()
+
+    output = capsys.readouterr()
+    errors = [error for (error,) in query("SELECT error FROM runs WHERE error IS NOT NULL")]
+    assert key not in output.out + output.err + str(errors)
+    assert "RuntimeError: cannot connect with [hidden]" in errors
+    assert any("only sent over https" in error for error in errors)
+    assert any("redirects to another address" in error for error in errors)
 
 
 def test_a_new_format_needs_one_class(db, query, monkeypatch, tmp_path):
