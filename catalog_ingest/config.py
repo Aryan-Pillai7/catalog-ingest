@@ -16,7 +16,7 @@ SECRET = re.compile(r"key|token|secret|passw|signature", re.IGNORECASE)
 
 
 class Merchant(BaseModel):
-    model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
+    model_config = ConfigDict(extra="forbid", hide_input_in_errors=True, validate_assignment=True)
 
     id: str
     connector: str

@@ -78,7 +78,13 @@ def run(args, merchants):
     failed = False
     for merchant in [merchants[name] for name in args.merchants] or merchants.values():
         if args.source:
-            merchant.source = args.source
+            # The key belongs to the configured address, so it is not sent to this one.
+            merchant.api_key_env = None
+            try:
+                merchant.source = args.source
+            except ValueError as error:
+                print(f"cannot use this source: {error}", file=sys.stderr)
+                return 1
         result = pipeline.run(connection, merchant)
         failed |= result.status != "ok"
         print(result, flush=True)
