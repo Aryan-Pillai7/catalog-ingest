@@ -1,0 +1,21 @@
+{
+  "count": 15,
+  "page": 1,
+  "products": [
+    {"code": "5000108478119", "product_name": "Quaker White Oats", "brands": "Quaker", "categories": "Rolled oats", "quantity": "500g", "packaging": "Sachet", "nutriscore_grade": "a", "serving_size": "1 portion (40 g)"},
+    {"code": "8904335603429", "product_name": "26g High Protein Oats Dark Chocolate", "brands": "Yogabar", "categories": "Breakfast cereals, Oat", "quantity": "1 kg", "packaging": "", "nutriscore_grade": "c", "serving_size": "50 g"},
+    {"code": "8906136651968", "product_name": "High Protein Oats Chocolate", "brands": "Pintola", "categories": "Breakfast cereals, Oat", "quantity": "1kg", "packaging": "", "nutriscore_grade": "a", "serving_size": "1 portion (50 g)"},
+    {"code": "8901491103794", "product_name": "Quaker Oats", "brands": "Pepsico, Quaker", "categories": "Rolled oats", "quantity": "400g", "packaging": "", "nutriscore_grade": "a", "serving_size": "1 serving (40 g)"},
+    {"code": "8908005144632", "product_name": "Muesli dark chocolate cranberry", "brands": "Yoga bar", "categories": "Mueslis", "quantity": "400", "packaging": "", "nutriscore_grade": "c", "serving_size": "50.0g"},
+    {"code": "8904335604150", "product_name": "Yoga Bar Millet Muesli", "brands": "Yoga Bar", "categories": "Mueslis", "quantity": "500g", "packaging": "", "nutriscore_grade": "c", "serving_size": "40 g"},
+    {"code": "8906136651975", "product_name": "High Protein Muesli", "brands": "Pintola", "categories": "Mueslis", "quantity": "", "packaging": "", "nutriscore_grade": "c", "serving_size": "100 g"},
+    {"code": "8901499010513", "product_name": "Muesli Fruit, Nut & Seeds", "brands": "Kellogg's", "categories": "Mueslis with fruits", "quantity": "750 g", "packaging": "Plastic", "nutriscore_grade": "c", "serving_size": "1 portion (40 g)"},
+    {"code": "8901063014299", "product_name": "Britannia Vita Marie Gold Biscuits", "brands": "Britannia Industries Ltd.", "categories": "Biscuits, Breakfast cereals", "quantity": "248 g", "packaging": "", "nutriscore_grade": "e", "serving_size": ""},
+    {"code": "8909106070561", "product_name": "Classic Malt", "brands": "Horlicks", "categories": "Beverage preparations, Breakfast cereals, beverage mix", "quantity": "", "packaging": "", "nutriscore_grade": "unknown", "serving_size": "17 g"},
+    {"code": "8906113490887", "product_name": "Tata Soulfull Millet Muesli", "brands": "Tata Soulfull", "categories": "Mueslis with nuts", "quantity": "1KG", "packaging": "", "nutriscore_grade": "c", "serving_size": "50g"},
+    {"code": "8901499008169", "product_name": "Chocos", "brands": "Kellogg's", "categories": "Breakfast cereals filled with chocolate", "quantity": ",", "packaging": "", "nutriscore_grade": "d", "serving_size": "22.5 g"},
+    {"code": "8901088068734", "product_name": "Saffola Masala Oats - Classic Masala", "brands": "Saffola", "categories": "Rolled oats, Oat", "quantity": "38 g", "packaging": "Plastic", "nutriscore_grade": "e", "serving_size": "1 serving (38 g)"},
+    {"code": "8901499010476", "product_name": "", "brands": "Kellogg's", "categories": "Mueslis", "quantity": "500g", "packaging": "", "nutriscore_grade": "a", "serving_size": "40g"},
+    {"code": "8901491103800", "product_name": "Oats", "brands": "Quaker", "categories": "Rolled oats", "quantity": "1kg", "packaging": "", "nutriscore_grade": "a", "serving_size": "1 portion (50 g)"}
+  ]
+}
