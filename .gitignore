@@ -6,3 +6,11 @@ __pycache__/
 .env
 *.log
 var/
+
+# Secrets and real partner data
+.env.*
+!.env.example
+*.pem
+*.key
+private/
+reports/
