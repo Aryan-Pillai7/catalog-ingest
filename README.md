@@ -20,7 +20,7 @@ pip install "pydantic>=2.10" "psycopg2-binary>=2.9.10"
 python -m catalog_ingest run
 ```
 
-It asks for the PostgreSQL password, or reads `PGPASSWORD` or `DATABASE_URL`.
+It asks for the PostgreSQL password, or reads `PGPASSWORD` or `DATABASE_URL` from the environment or a private `.env` file.
 
 ```text
 freshmart      ok          10 read      7 added      0 updated      0 unchanged     3 quarantined
@@ -51,9 +51,14 @@ freshmart      line 11                duplicate_sku     variants.0.sku: FM-1001-
 
 ```mermaid
 flowchart LR
-    csv["FreshMart<br>CSV"] --> connectors
-    json["Urban Bites<br>JSON"] --> connectors
-    xml["Stockwell<br>XML"] --> connectors
+    subgraph nilgrove["Nilgrove Retail Group, synthetic"]
+        csv["FreshMart<br>CSV"]
+        json["Urban Bites<br>JSON"]
+        xml["Stockwell<br>XML"]
+    end
+    csv --> connectors
+    json --> connectors
+    xml --> connectors
     api["Open Food Facts<br>API"] --> connectors
     connectors["<b>Connectors</b><br>one class per format"] --> checks["<b>Checks</b><br>Pydantic and<br>quality rules"]
     checks -- good --> hash["<b>Hash</b><br>skip unchanged"] --> pg[("PostgreSQL<br>catalog")]
@@ -65,7 +70,7 @@ flowchart LR
 
 - **All or nothing per feed.** A feed that is cut off, empty or mostly bad changes nothing, and yesterday's catalog stays live.
 - **Quarantine is per item.** If one variant is bad, the whole item waits and its last good version stays.
-- **Re-reading an old file does not count as an update.** Freshness follows when the feed was delivered.
+- **Re-reading an old file does not count as an update.** Freshness follows when the file was delivered. For an address, it is when the download worked.
 - **One alert when late, one when back.** With a 5 minute grace period and a check every 5 minutes, it comes about 10 minutes after the missed window, as long as `watch` is running. A failed alert is sent again.
 
 ## Adding a format
@@ -89,6 +94,10 @@ class CornerShop(Connector):
 
 Then point a merchant at it in [`merchants.toml`](merchants.toml).
 
+## Keys and private data
+
+A feed can be a file or an HTTPS address with an API key. Keys live in `.env`, which Git ignores. They are refused in the settings, hidden in logs and stored errors, and never sent over plain HTTP or to another address. CI checks the whole Git history for secrets. Details are in [Keys and private data](docs/SECURITY.md).
+
 ## Speed
 
 `python scripts/benchmark.py` runs 50,000 generated items, 12,500 per format with 1 in 100 bad.
@@ -108,16 +117,16 @@ pip install pytest
 python -m pytest
 ```
 
-Seven system tests run the feeds through the whole pipeline into your PostgreSQL, each in a temporary schema. They cover broken feeds, changed items, late merchants, and API paging against a local server.
+Eight system tests run the feeds through the whole pipeline into your PostgreSQL, each in a temporary schema. They cover broken feeds, changed items, late merchants, API paging and key handling. API tests use a local server.
 
 ## Limits
 
 - An item that disappears from a feed stays in the catalog.
 - Open Food Facts has no prices or stock, so those items have none.
-- FreshMart, Urban Bites and Stockwell are invented, and their feeds are written for this project. The Open Food Facts sample is real data from its API.
+- The sample company, [Nilgrove Retail Group](feeds/nilgrove/README.md), is synthetic. FreshMart, Urban Bites and Stockwell are its three businesses. The Open Food Facts sample is real data from its API.
 
 ## Docs
 
-[Runbook](docs/RUNBOOK.md) · [Model extensions](docs/MODEL_EXTENSIONS.md) · [Maintenance](docs/MAINTENANCE.md) · [Plan](docs/PLAN.md)
+[Runbook](docs/RUNBOOK.md) · [Model extensions](docs/MODEL_EXTENSIONS.md) · [Maintenance](docs/MAINTENANCE.md) · [Security](docs/SECURITY.md) · [Plan](docs/PLAN.md)
 
 Sample data in `feeds/openfoodfacts.json` is from [Open Food Facts](https://world.openfoodfacts.org), under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).

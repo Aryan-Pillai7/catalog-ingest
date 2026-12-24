@@ -24,8 +24,10 @@ python -m catalog_ingest quarantine NAME     # which records are bad, and why
 | `missing columns: price` | The partner renamed or removed a column | Confirm with the partner, then change the connector |
 | `120 of 200 records are bad` | The format changed | Run `quarantine`. One repeated problem means a connector change |
 | `the feed is empty` | The partner's export failed | Ask for the file again |
-| `page 3 failed: HTTP Error 429` | Too many requests to Open Food Facts | Nothing to do, the next check tries again. If it lasts, raise `every_minutes` |
-| `page 1 failed: HTTP Error 503` or a timeout | The API is down | Nothing to do, the next check tries again |
+| `no API key: set ..._API_KEY` | The key is missing from `.env` | Add it, then run the merchant again |
+| `the server refused access (HTTP 401)` | The key is wrong or has expired | Ask the partner for a new key |
+| `download failed: HTTP Error 429` | Too many requests to the partner | Nothing to do, the next check tries again. If it lasts, raise `every_minutes` |
+| `download failed: HTTP Error 503` or a timeout | The partner's server is down | Nothing to do, the next check tries again |
 | `another run for this merchant is in progress` | Two runs at once | Wait for the first one |
 | `interrupted` | The process was stopped during a run | Run the merchant again |
 | Alerts are not arriving | The webhook is down | Look for `was not sent` in the log. It is sent again at the next check |
@@ -37,7 +39,7 @@ python -m catalog_ingest quarantine NAME     # which records are bad, and why
 ```bash
 python -m catalog_ingest run NAME                        # read a feed again
 python -m catalog_ingest run NAME --source fixed.csv     # read a replacement file
-python -m catalog_ingest quarantine NAME --csv bad.csv   # report to send to the partner
+python -m catalog_ingest quarantine NAME --csv reports/bad.csv   # report to send to the partner
 ```
 
 A few bad records in a good feed are not an incident. Send the partner the report and open a maintenance request.
