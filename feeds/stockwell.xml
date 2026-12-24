@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog supplier="Stockwell Wholesale">
+  <product id="SW-7001">
+    <title>Mineral Water</title><manufacturer>Clearspring</manufacturer><category>Drinks</category>
+    <offer sku="SW-7001-1L" gtin="8902000070011"><net unit="l">1</net><price currency="INR">18.00</price><stock>2400</stock><case units="12" price="204.00"/></offer>
+    <offer sku="SW-7001-500" gtin="8902000070028"><net unit="ml">500</net><price currency="INR">10.00</price><stock>0</stock><case units="24" price="228.00"/></offer>
+  </product>
+  <product id="SW-7002">
+    <title>Dish Soap</title><manufacturer>Glint</manufacturer><category>Cleaning</category>
+    <offer sku="SW-7002-750" gtin="8902000070035"><net unit="ml">750</net><price currency="INR">135.00</price><stock>310</stock><case units="6" price="780.00"/></offer>
+    <hazard_class>irritant</hazard_class>
+  </product>
+  <product id="SW-7003">
+    <title>Paper Cups</title><manufacturer>Servewell</manufacturer><category>Disposables</category>
+    <offer sku="SW-7003-50"><net unit="pcs">50</net><price currency="INR">75.00</price><stock>88</stock></offer>
+  </product>
+  <product id="SW-7004">
+    <title>Floor Cleaner</title><manufacturer>Glint</manufacturer><category>Cleaning</category>
+    <offer sku="SW-7004-5" gtin="8902000070059"><net unit="drum">5</net><price currency="INR">640.00</price><stock>12</stock></offer>
+  </product>
+  <product id="SW-7005">
+    <title>Sugar</title><manufacturer>Canefield</manufacturer><category>Staples</category>
+    <offer sku="SW-7005-50K"><net unit="kg">50</net><price currency="INR">2150.00</price><stock>-3</stock></offer>
+  </product>
+</catalog>
