@@ -18,7 +18,7 @@ class Merchant(BaseModel):
     source: str
     currency: str = "INR"
     every_minutes: Annotated[int, Field(gt=0)]
-    max_bad_share: Annotated[float, Field(ge=0, le=1)] = 0.6
+    max_bad_share: Annotated[float, Field(ge=0, le=1)] = 0.5
 
     @field_validator("connector")
     @classmethod

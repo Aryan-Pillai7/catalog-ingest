@@ -59,11 +59,18 @@ def upsert_items(cursor, merchant_id, items):
         page_size=1000,
     )
     rows = [_variant_row(merchant_id, item.item_id, variant) for item in changed for variant in item.variants]
+    skus = [row[1] for row in rows]
     if updated:
         cursor.execute(
             "DELETE FROM variants WHERE merchant_id = %s AND item_id = ANY(%s) AND sku <> ALL(%s)",
-            (merchant_id, updated, [row[1] for row in rows]),
+            (merchant_id, updated, skus),
         )
+    # An item that loses a SKU to another item is no longer what its hash says, so it is written again when next seen.
+    cursor.execute(
+        """UPDATE items SET content_hash = '' WHERE merchant_id = %s AND item_id <> ALL(%s) AND item_id IN
+               (SELECT item_id FROM variants WHERE merchant_id = %s AND sku = ANY(%s))""",
+        (merchant_id, [item.item_id for item in changed], merchant_id, skus),
+    )
     execute_values(
         cursor,
         """INSERT INTO variants (merchant_id, sku, item_id, title, gtin, size_value, size_unit, price, currency,

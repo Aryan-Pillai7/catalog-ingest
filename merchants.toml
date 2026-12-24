@@ -1,5 +1,5 @@
 # The merchants to ingest. every_minutes is how often a new feed should arrive.
-# Optional: currency (default INR) and max_bad_share, the share of bad records that fails the feed (default 0.6).
+# Optional: currency (default INR) and max_bad_share, the share of bad records that fails the feed (default 0.5).
 
 [merchants.freshmart]
 connector = "freshmart"

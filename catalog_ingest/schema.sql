@@ -66,5 +66,5 @@ CREATE TABLE IF NOT EXISTS model_gaps (
     kind text NOT NULL,
     records integer NOT NULL,
     example jsonb NOT NULL,
-    PRIMARY KEY (merchant_id, field)
+    PRIMARY KEY (merchant_id, field, kind)
 );
